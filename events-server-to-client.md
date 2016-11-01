@@ -171,7 +171,7 @@
         "y" : "integer",
         "type" : "string", // can only be `bomb` at the moment
         "owner" : "string", // the nickname of the player
-        "result" : "list of Results"
+        "result" : "list of Results" // TODO to determine
     } [, actions]],
     "turnScores" : [{
         "nickname" : "string",
@@ -184,8 +184,8 @@
         "maxHealth" : "integer"
     } [, players]],
     "events" : [{
-        "type" : "string", // the nature of the event `dead`
+        "type" : "string", // the nature of the event (`died`, `lost a ship`, …)
         "target" : "string" // the player nickname that is concerned by the event
-    ] [, events]]
+    } [, events]]
 }
 ```
