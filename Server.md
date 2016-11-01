@@ -74,7 +74,7 @@ When a `player` receives a message from other `players` he will receive an event
 {
     "id": "string", // socket.io's id of the player who send the message.
     "nickname": "string",
-    "message`: "string" // the message.
+    "message": "string" // the message.
 }
 ```
 
