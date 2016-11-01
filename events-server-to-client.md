@@ -170,22 +170,29 @@
         "x" : "integer",
         "y" : "integer",
         "type" : "string", // can only be `bomb` at the moment
-        "owner" : "string", // the nickname of the player
-        "result" : "list of Results" // TODO to determine
+        "owner" : "string", // the nickname of the player's action
+        "result" : [{
+            "type" : "string", // the nature of the action's result (only `hit ship` at the moment)
+            "owner" : "string", // the owner of the element affected by the action (for this result)
+            "target" : "string", // the id of the element affected by the action (for this result)
+            "localHit" : { "x" : "integer", "y" : "integer" }
+        }]
     } [, actions]],
-    "turnScores" : [{
-        "nickname" : "string",
-        "score" : "integer", // score of the round
-    } [, scores]],
+    "turnScores" : {
+        "<player's nickname>" : {
+            "score" : "integer", // score of the round
+            "miss" : "integer" // miss of the round (might be removed)
+        } [, other players]
+    },
     "players" : [{
         "nickname" : "string",
         "score" : "integer", // score of the party
         "health" : "integer",
         "maxHealth" : "integer"
-    } [, players]],
-    "events" : [{
-        "type" : "string", // the nature of the event (`died`, `lost a ship`, …)
-        "target" : "string" // the player nickname that is concerned by the event
-    } [, events]]
+    } [, players]]
 }
 ```
+**NOTE for the `result` of an action :**  
+It should also tell other players if this action:
+- Sank a ship
+- Killed a player (no more ship)
