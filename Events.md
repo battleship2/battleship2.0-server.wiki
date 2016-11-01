@@ -18,7 +18,7 @@ client.on('nickname', function (nickname) {
 
 ## All events
 
-[From **client** to **server**](https://github.com/battleship2/battleship2.0/wiki/events-client-to-server)
+[From **client** to **server**](https://github.com/battleship2/battleship2.0-server/wiki/events-client-to-server)
 - `create game`
 - `join game`
 - `leave game`
@@ -28,7 +28,7 @@ client.on('nickname', function (nickname) {
 - `play turn`
 - `message`
 
-[From **server** to **client**](https://github.com/battleship2/battleship2.0/wiki/events-server-to-client)
+[From **server** to **client**](https://github.com/battleship2/battleship2.0-server/wiki/events-server-to-client)
 - `error`
 - `game created`
 - `game left`
