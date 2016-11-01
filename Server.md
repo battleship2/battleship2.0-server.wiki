@@ -16,10 +16,10 @@
 ## Install & run:
 
 from the root directory type these commands:
-
-    $ gulp deploy
-    $ node server/server.js
-
+```shell
+$ gulp deploy
+$ node server/server.js
+```
 the server should be running and listening to port `9001`
 
 ## New `player`:
@@ -30,15 +30,23 @@ As soon as a `player` connects, the server will send him an unique `nickname`. T
 
 A `player` can create a `game` if he isn't in one already.
 To create one, the `player` needs to emit an event `create game` to the server an object with this parameters:
-- `name`: (`string`) the displayed name of the game.
-- `maxPlayers`: (`integer`) the number of players max (between 2 and 10).
-- `password`: (`string`) optional, determines whether the `game` will be `public` or not.
+```js
+{
+    "name" : "string", // the displayed name of the game.
+    "maxPlayers" : "integer", // the number of players max (between 2 and 10).
+    "password" : "string" // [optional] determines whether the `game` will be `public` or not.
+}
+```
 
 Once the server has received the request, it will create the new `game` and will automatically send a `game created` event to the `player` with some additional parameters:
-- `name`: (`string`) the same name sent by the `player`.
-- `id`: (`integer`) ID of the `game`, other `players` will use it to connect.
-- `maxPlayers`: (`integer`) the number max of player (might have been corrected).
-- `password`: (`boolean`) if the game is private or not.
+```js
+{
+    "name": "string", // the same name sent by the `player`.
+    "id": "integer", // ID of the `game`, other `players` will use it to connect.
+    "maxPlayers": "integer", // the number max of player (might have been corrected).
+    "password": "boolean" // if the game is private or not.
+}
+```
 
 ## Joining a `game`
 
@@ -51,16 +59,24 @@ The player uses the given `game`'s id to request a connection to a `game`. The c
 - The `game` is `public` or the `game` is `private` and the `player` provided the right `password`.
 
 Once the `player` has join in, the server will send to every `players` of the `game` (including the new one) an event `new player` with:
-- `id`: (`string`) socket.io's id.
-- `nickname`: (`string`) the new player's `nickname`.
+```js
+{
+    "id": "string", // socket.io's id.
+    "nickname": "string" // the new player's `nickname`.
+}
+```
 
 ## Chat:
 
 A `player` can chat anytime he wants by emitting an event `message` with the message he wants to send.
 When a `player` receives a message from other `players` he will receive an event `message` from the server with:
-- `id`: (`string`) socket.io's id of the sender.
-- `nickname`: (`string`) nickname of the sender.
-- `message`: (`string`) the message.
+```js
+{
+    "id": "string", // socket.io's id of the player who send the message.
+    "nickname": "string",
+    "message`: "string" // the message.
+}
+```
 
 ### TODO:
 - Whispering to a single or a specific set of `players`.
